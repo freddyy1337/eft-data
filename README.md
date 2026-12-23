@@ -6,14 +6,19 @@ profiles, saved filters, credentials and helper state are not included here.
 ## Install or update
 
 1. [Download EFT-Data-Updater.zip](https://github.com/freddyy1337/eft-data/raw/refs/heads/main/EFT-Data-Updater.zip).
-2. Extract all its files to one folder.
-3. Run **Install-or-Update-EFT-Data.cmd**, then reload EFT through your loader.
+2. Extract its single **Install-or-Update-EFT-Data.cmd** file.
+3. Close EFT and the loader, run the CMD, then reload EFT through your loader.
 
 Use the updater ZIP above; downloading the entire repository is unnecessary.
 A first installation downloads one complete verified data archive.
 Later updates check this repository's manifest, reuse matching installed files,
 download only missing or changed assets, verify their hashes, and rebuild the
 single local `eft_assets.zip` archive required by the script.
+
+Run the same CMD whenever you want to check for updates. It compares the installed
+data with GitHub and reports when everything is already current. The CMD is
+self-contained; keep it anywhere convenient. No separate PowerShell file,
+background service or Windows startup entry is installed.
 
 Use EFT script v0.4.125 or a compatible newer version through your usual loader.
 Your profiles, saved filters and loader-owned script are not replaced.
@@ -43,6 +48,9 @@ not upload anything or modify installed files. Publish the generated objects,
 pack and manifest together in one commit.
 Keep old content-addressed objects available for clients finishing an older
 manifest download. Do not edit object contents in place.
+
+If the updater itself changes, run `python tools/build-updater.py` to rebuild
+the standalone CMD and its one-file ZIP from `updater/Update-EFTData.ps1`.
 
 The repository data is for installation and interoperability. Ownership of the
 underlying game assets remains with their respective owners.
