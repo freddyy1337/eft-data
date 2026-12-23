@@ -1,0 +1,6 @@
+*.as
+*.log
+*.tmp
+*.token
+*.dpapi
+__pycache__/
